@@ -1,0 +1,9 @@
+[package]
+name = "hongloumeng-rs"
+version = "0.3.0"
+edition = "2021"
+license = "MIT"
+description = "用 Rust 重写百二十回《红楼梦》｜纯客观事件状态机、因果与判词自动校验、离线试演 HTML 生成器"
+
+[dependencies]
+# 严格零外部依赖，仅使用 Rust 标准库（std）

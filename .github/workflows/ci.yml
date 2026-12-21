@@ -1,0 +1,21 @@
+name: Rust Continuity CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compile-time static contract check
+        run: cargo check --all-targets
+      - name: Run continuity & rehearsal tests
+        run: cargo test
+      - name: Run 120-chapter audit CLI
+        run: cargo run -- cheng-gao
+      - name: Build offline HTML reader
+        run: cargo run --quiet -- html > hongloumeng.html && test -s hongloumeng.html
