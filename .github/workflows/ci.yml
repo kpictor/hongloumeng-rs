@@ -13,9 +13,14 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - name: Compile-time static contract check
         run: cargo check --all-targets
-      - name: Run continuity & rehearsal tests
+      - name: Run continuity, CLI, export & doc tests
         run: cargo test
-      - name: Run 120-chapter audit CLI
-        run: cargo run -- cheng-gao
-      - name: Build offline HTML reader
-        run: cargo run --quiet -- html > hongloumeng.html && test -s hongloumeng.html
+      - name: Run 120-chapter audit & verify CLI
+        run: |
+          cargo run -- cheng-gao
+          cargo run -- verify
+      - name: Build offline HTML, EPUB 3, and plain text
+        run: |
+          cargo run --quiet -- html > hongloumeng.html && test -s hongloumeng.html
+          cargo run --quiet -- epub > hongloumeng.epub && test -s hongloumeng.epub
+          cargo run --quiet -- read all > hongloumeng.txt && test -s hongloumeng.txt

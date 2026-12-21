@@ -1,9 +1,20 @@
 [package]
 name = "hongloumeng-rs"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 license = "MIT"
-description = "用 Rust 重写百二十回《红楼梦》｜纯客观事件状态机、因果与判词自动校验、离线试演 HTML 生成器"
+description = "用 Rust 重写百二十回《红楼梦》｜纯客观事件状态机、因果与判词自动校验、离线交互阅读器与 EPUB 3"
+repository = "https://github.com/kpictor/hongloumeng-rs"
+homepage = "https://kpictor.github.io/hongloumeng-rs/"
+keywords = ["hongloumeng", "chinese-literature", "dsl", "state-machine"]
+publish = false
 
 [dependencies]
 # 严格零外部依赖，仅使用 Rust 标准库（std）
+
+[profile.release]
+strip = true
+lto = "thin"
+
+[lints.rust]
+unsafe_code = "forbid"

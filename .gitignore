@@ -1,5 +1,7 @@
 /target
-Cargo.lock
 *.swp
 .DS_Store
 hongloumeng.html
+*.epub
+*.txt
+_site/
