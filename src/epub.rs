@@ -177,11 +177,11 @@ const COVER_SVG: &str = r##"<?xml version="1.0" encoding="UTF-8"?>
   <text x="400" y="475" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="84" fill="#8b2626" font-weight="bold">夢</text>
   <text x="400" y="565" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="24" fill="#6d5642">RUST</text>
   <line x1="210" y1="710" x2="590" y2="710" stroke="#b89150" stroke-width="2"/>
-  <text x="400" y="790" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="34" fill="#2b211a">百二十回可执行章回</text>
-  <text x="400" y="852" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="24" fill="#6d5642">纯客观事件状态机 · 因果与判词自动校验</text>
+  <text x="400" y="790" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="34" fill="#2b211a">百二十回形式化叙事文本</text>
+  <text x="400" y="852" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="24" fill="#6d5642">形式化叙事状态机 · 因果与判词契约验证</text>
   <text x="400" y="916" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="20" fill="#8b2626">零外部依赖 · EPUB 3</text>
   <rect x="348" y="990" width="104" height="54" rx="4" fill="#8b2626"/>
-  <text x="400" y="1026" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="24" fill="#fbf7ef">红楼演算</text>
+  <text x="400" y="1026" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="24" fill="#fbf7ef">红楼考辨</text>
 </svg>
 "##;
 
@@ -293,13 +293,13 @@ pub fn 生成电子书(volumes: &[&[回目]]) -> Vec<u8> {
     nav_items.push_str("<li><a href=\"appendix.xhtml\">附录：因果审计与信物流转总表</a></li>\n");
 
     // 5. Appendix (Conflicts, 判词, Causal threads, Token transfers)
-    let mut app_body = String::from("<h1>附录：全书因果审计与索引</h1>\n");
+    let mut app_body = String::from("<h1>附录：全书形式化审计与索引</h1>\n");
     app_body.push_str(&format!(
         "<p>全书共 {} 回、{} 幕、{} 条客观事件、正文 {} 字符（含标点）。</p>\n",
         ch_count, scene_count, ev_count, char_count
     ));
 
-    app_body.push_str("<h2>一、运行期自动捕获的客观冲突</h2>\n<table><tr><th>回次</th><th>类别</th><th>触发事件</th><th>状态机判定</th></tr>");
+    app_body.push_str("<h2>一、运行期自动检出之状态抵牾</h2>\n<table><tr><th>回次</th><th>类别</th><th>触发事件</th><th>状态机判定</th></tr>");
     for c in &report.运行期冲突 {
         app_body.push_str(&format!(
             "<tr><td><a href=\"ch{:03}.xhtml\">第{}回</a></td><td>{}</td><td><code>{}</code></td><td>{}</td></tr>",
@@ -312,7 +312,7 @@ pub fn 生成电子书(volumes: &[&[回目]]) -> Vec<u8> {
     }
     app_body.push_str("</table>\n");
 
-    app_body.push_str("<h2>二、判词契约 · 合卷机器自动核验</h2>\n<table><tr><th>判词</th><th>判定</th><th>核验说明</th></tr>");
+    app_body.push_str("<h2>二、第五回判词契约合卷核验</h2>\n<table><tr><th>判词</th><th>判定</th><th>核验依据</th></tr>");
     for p in &report.判词核验 {
         let badge = if p.通过 {
             "<span class=\"ok\">验谶</span>"
@@ -328,11 +328,11 @@ pub fn 生成电子书(volumes: &[&[回目]]) -> Vec<u8> {
     }
     app_body.push_str("</table>\n");
 
-    app_body.push_str("<h2>三、因果总账（断头与闭环）</h2>\n<table><tr><th>起因回</th><th>因果名称</th><th>状态</th></tr>");
+    app_body.push_str("<h2>三、因果脉络总表（悬置与收束）</h2>\n<table><tr><th>起因回</th><th>因果名称</th><th>状态</th></tr>");
     for r in report.终态.因果账.values() {
         let st = match r.了结回 {
-            Some(end) => format!("第{}回闭环：{}", end, xml_esc(r.结语.unwrap_or(""))),
-            None => format!("<span class=\"err\">未了断头</span>（推进 {} 次）", r.推进次数),
+            Some(end) => format!("第{}回收束：{}", end, xml_esc(r.结语.unwrap_or(""))),
+            None => format!("<span class=\"err\">悬置未竟</span>（推进 {} 次）", r.推进次数),
         };
         app_body.push_str(&format!(
             "<tr><td><a href=\"ch{:03}.xhtml\">第{}回</a></td><td>{}</td><td>{}</td></tr>",
@@ -344,7 +344,7 @@ pub fn 生成电子书(volumes: &[&[回目]]) -> Vec<u8> {
     }
     app_body.push_str("</table>\n");
 
-    app_body.push_str("<h2>四、信物流转总表</h2>\n<table><tr><th>回次</th><th>信物</th><th>流转说明</th></tr>");
+    app_body.push_str("<h2>四、信物流转考据总表</h2>\n<table><tr><th>回次</th><th>信物</th><th>流转说明</th></tr>");
     for log in &report.终态.流转日志 {
         app_body.push_str(&format!(
             "<tr><td><a href=\"ch{:03}.xhtml\">第{}回</a></td><td>{}</td><td>{}</td></tr>",
@@ -382,10 +382,10 @@ pub fn 生成电子书(volumes: &[&[回目]]) -> Vec<u8> {
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="zh-CN">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:identifier id="uid">urn:uuid:5b79f8d0-0a3c-4e11-94c6-120c0de00001</dc:identifier>
-    <dc:title>红楼梦 · Rust 百二十回可执行章回</dc:title>
+    <dc:title>红楼梦 · 百二十回形式化叙事文本与审计</dc:title>
     <dc:language>zh-CN</dc:language>
     <dc:creator>hongloumeng-rs</dc:creator>
-    <dc:description>用 Rust 重写百二十回《红楼梦》：纯客观事件状态机、因果与判词自动校验</dc:description>
+    <dc:description>《红楼梦》百二十回形式化叙事状态机：因果连续性、纪年锚点与判词契约验证系统</dc:description>
     <meta property="dcterms:modified">2026-12-21T12:00:00Z</meta>
   </metadata>
   <manifest>

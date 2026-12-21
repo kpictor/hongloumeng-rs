@@ -55,14 +55,14 @@ pub fn 生成离线阅读器(volumes: &[&[回目]]) -> String {
     let panci_fail = report.判词核验.len() - panci_ok;
 
     let presets: &[(&str, &str)] = &[
-        ("34.1.2", "删去第34回 · 宝玉赠旧帕二方（黛玉焚稿穿帮）"),
-        ("3.1.5", "删去第3回 · 黛玉初见落泪（泪债守恒冲突）"),
-        ("94.1.2", "删去第94回 · 宝玉遗失通灵玉（第116回寻回穿帮）"),
-        ("66.1.2", "删去第66回 · 柳湘莲赠鸳鸯剑（自刎动用冲突）"),
-        ("2.1.3", "删去第2回 · 宝玉立誓厌恶仕途（消除第119回冲突）"),
-        ("62.1.2", "删去第62回 · 黛玉二月十二生辰锚点（消除第85回冲突）"),
-        ("28.1.3", "删去第28回 · 宝玉转赠茜香罗汗巾（第120回动用冲突）"),
-        ("6.1.3", "删去第6回 · 刘姥姥一进伏巧姐恩缘（消除起因致无因而结）"),
+        ("34.1.2", "干预第34回 · 删去宝玉赠旧帕二方（致第97回焚稿所有权抵牾）"),
+        ("3.1.5", "干预第3回 · 删去黛玉初见落泪（致第98回泪债守恒抵牾）"),
+        ("94.1.2", "干预第94回 · 删去宝玉遗失通灵玉（致第116回寻回前置失效）"),
+        ("66.1.2", "干预第66回 · 删去柳湘莲赠鸳鸯剑（致同回自刎所有权抵牾）"),
+        ("2.1.3", "干预第2回 · 删去宝玉厌斥仕途立誓（消解第119回立场抵牾）"),
+        ("62.1.2", "干预第62回 · 删去黛玉二月十二生辰锚点（消解第85回时序抵牾）"),
+        ("28.1.3", "干预第28回 · 删去宝玉转赠茜香罗汗巾（致第120回动用抵牾）"),
+        ("6.1.3", "干预第6回 · 删去刘姥姥一进伏巧姐恩缘（致后文因果无因而结）"),
     ];
 
     // --- Build embedded JSON payload ---
@@ -505,7 +505,7 @@ pub fn 生成离线阅读器(volumes: &[&[回目]]) -> String {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>红楼演算 · Rust 百二十回可执行章回与因果审计</title>
+<title>红楼梦形式化叙事审计 · Rust 百二十回状态机</title>
 <style>
 :root {{
   --bg:#f8f3ea;
@@ -698,17 +698,17 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
 <div id="app" hidden>
   <header class="topbar">
     <div class="brand">
-      <h1>红楼演算 · Rust</h1>
-      <span>120 回纯客观状态机 · 零依赖</span>
+      <h1>红楼考辨 · Rust</h1>
+      <span>百二十回形式化状态机 · 零外部依赖</span>
     </div>
     <nav class="tabs" id="nav-tabs">
-      <button class="tab active" data-tab="audit">📊 审计总览</button>
-      <button class="tab" data-tab="trials">🧪 交互试演</button>
-      <button class="tab" data-tab="people">👥 人物志</button>
-      <button class="tab" data-tab="tokens">💎 信物图鉴</button>
-      <button class="tab" data-tab="threads">🧵 因果红线</button>
-      <button class="tab" data-tab="snapshots">🧭 天书快照</button>
-      <button class="tab" data-tab="reader">📖 百二十回</button>
+      <button class="tab active" data-tab="audit">形式化审计</button>
+      <button class="tab" data-tab="trials">反事实推演</button>
+      <button class="tab" data-tab="people">人物谱系</button>
+      <button class="tab" data-tab="tokens">信物考据</button>
+      <button class="tab" data-tab="threads">因果脉络</button>
+      <button class="tab" data-tab="snapshots">逐回状态</button>
+      <button class="tab" data-tab="reader">百二十回文本</button>
     </nav>
     <div class="tools">
       <button class="icon-btn" id="theme-btn" title="切换配色">宣纸</button>
@@ -727,11 +727,11 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
 </div>
 
 <div id="static-fallback" class="static-fallback">
-  <h1>《红楼梦》Rust 纯客观状态机因果审计与百二十回阅读器</h1>
-  <p>共 120 回、{sc_n} 幕、{ev_n} 条客观事件，正文 {char_n} 字符（含标点）。启用 JavaScript 可使用反事实试演、人物志、信物图鉴、因果红线与逐回状态快照。</p>
-  <h2>运行期冲突</h2>
-  <table><thead><tr><th>回次</th><th>类别</th><th>事件</th><th>判定</th></tr></thead><tbody>{static_conflicts}</tbody></table>
-  <h2>全书 120 回正文</h2>
+  <h1>《红楼梦》百二十回形式化叙事审计与文本浏览</h1>
+  <p>全书共 120 回、{sc_n} 幕、{ev_n} 条客观事件，正文 {char_n} 字符（含标点）。启用 JavaScript 后可使用反事实推演、人物谱系、信物考据、因果脉络与逐回状态快照功能。</p>
+  <h2>运行期状态抵牾</h2>
+  <table><thead><tr><th>回次</th><th>类别</th><th>触发事件</th><th>判定依据</th></tr></thead><tbody>{static_conflicts}</tbody></table>
+  <h2>全书 120 回梗概文本</h2>
   {static_chapters}
 </div>
 
@@ -837,7 +837,7 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
       <div class="panci-card ${{p.ok ? "pass" : "fail"}}">
         <div class="panci-head">
           <strong>${{esc(p.name)}}</strong>
-          <span class="badge ${{p.ok ? "ok" : "err"}}">${{p.ok ? "✅ 验谶" : "❌ 违谶"}}</span>
+          <span class="badge ${{p.ok ? "ok" : "err"}}">${{p.ok ? "验谶" : "违谶"}}</span>
         </div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">设谶于 ${{chChip(p.ch)}} · “${{esc(p.contract)}}”</div>
         <div style="font-size:13px;">${{esc(p.msg)}}</div>
@@ -847,7 +847,7 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
       <tr>
         <td>${{chChip(d.start)}}</td>
         <td><strong>${{esc(d.name)}}</strong></td>
-        <td>推进 ${{d.pushes}} 次，至第 120 回仍未销账</td>
+        <td>推进 ${{d.pushes}} 次，至第 120 回尚未收束</td>
       </tr>`).join("");
 
     const closedRows = DATA.closed.map(r => `
@@ -859,32 +859,32 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
 
     document.getElementById("panel-audit").innerHTML = `
       <div class="hero">
-        <h2>纯客观状态机 · 因果与判词自动审计</h2>
-        <p>全书 120 回绝不在后 40 回预先贴“冲突”标签。所有时间线硬伤、立场反转、断头悬案与第五回判词违背，均由 Rust 状态机重放 ${{s.events}} 条客观事件自动推算得出。</p>
+        <h2>百二十回叙事状态审计</h2>
+        <p>依据统一状态转移规则顺序重放全书 ${{s.events}} 条叙事事件，汇总运行期状态抵牾、第五回判词契约核验结果与全书因果收束状况。</p>
       </div>
       <div class="kpi-grid">
-        <div class="kpi"><div class="v">${{s.chapters}} 回</div><div class="l">${{s.scenes}} 幕 · ${{s.events}} 条事件</div></div>
-        <div class="kpi"><div class="v">${{s.chars.toLocaleString()}}</div><div class="l">正文字数（含标点）</div></div>
-        <div class="kpi"><div class="v">${{s.conflicts}} 处</div><div class="l">运行期自动冲突（前80回 0 处）</div></div>
+        <div class="kpi"><div class="v">${{s.chapters}} 回</div><div class="l">${{s.scenes}} 幕 · ${{s.events}} 条客观事件</div></div>
+        <div class="kpi"><div class="v">${{s.chars.toLocaleString()}}</div><div class="l">梗概字符数（含标点）</div></div>
+        <div class="kpi"><div class="v">${{s.conflicts}} 处</div><div class="l">运行期抵牾（前八十回 0 处）</div></div>
         <div class="kpi"><div class="v">${{s.panciOk}} / ${{s.panciFail}}</div><div class="l">判词验谶 / 违谶</div></div>
-        <div class="kpi"><div class="v">${{s.closed}} / ${{s.dangling}}</div><div class="l">闭环因果 / 断头悬案</div></div>
+        <div class="kpi"><div class="v">${{s.closed}} / ${{s.dangling}}</div><div class="l">已收束 / 悬置伏笔</div></div>
         <div class="kpi"><div class="v">${{s.characters}} 位</div><div class="l">建档人物 · ${{s.tokens}} 件信物</div></div>
       </div>
       <div class="card">
-        <h3>一、运行期自动捕获的客观冲突（共 ${{DATA.conflicts.length}} 处，全部出现于后 40 回）</h3>
+        <h3>一、运行期自动检出之状态抵牾（共 ${{DATA.conflicts.length}} 处，均出现于后四十回）</h3>
         <table><thead><tr><th>定位</th><th>类别</th><th>触发事件</th><th>状态机判定</th></tr></thead><tbody>${{conflictRows}}</tbody></table>
       </div>
       <div class="card">
-        <h3>二、第五回判词契约 · 合卷机器自动核验（${{s.panciOk}} 验谶 / ${{s.panciFail}} 违谶）</h3>
+        <h3>二、第五回判词契约 · 合卷核验（${{s.panciOk}} 验谶 / ${{s.panciFail}} 违谶）</h3>
         <div class="grid-2">${{panciCards}}</div>
       </div>
       <div class="card">
-        <h3>三、断头悬案（前 80 回埋设，第 120 回合卷未销账，共 ${{DATA.dangling.length}} 条）</h3>
+        <h3>三、悬置伏笔（前八十回埋设，至第 120 回未收束，共 ${{DATA.dangling.length}} 条）</h3>
         <table><thead><tr><th>起因回</th><th>因果名称</th><th>状态</th></tr></thead><tbody>${{danglingRows}}</tbody></table>
       </div>
       <div class="card">
-        <h3>四、已闭环因果（共 ${{DATA.closed.length}} 条）</h3>
-        <table><thead><tr><th>起止回</th><th>因果名称</th><th>结语</th></tr></thead><tbody>${{closedRows}}</tbody></table>
+        <h3>四、已收束因果脉络（共 ${{DATA.closed.length}} 条）</h3>
+        <table><thead><tr><th>起止回</th><th>因果名称</th><th>收束说明</th></tr></thead><tbody>${{closedRows}}</tbody></table>
       </div>`;
   }}
 
@@ -910,19 +910,19 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
         d.pc.map(x => `<div style="margin:4px 0;"><strong>${{esc(x.p)}}</strong>：${{x.b ? "验" : "违"}} → <span class="badge ${{x.t ? "ok" : "err"}}">${{x.t ? "验" : "违"}}</span> — ${{esc(x.m)}}</div>`).join("") + `</div>`;
     }}
     if (d.da && d.da.length) {{
-      detail += `<div style="margin-top:8px;"><strong>+ 新增断头因果：</strong>${{d.da.map(n => `<span class="badge err">${{esc(n)}}</span>`).join(" ")}}</div>`;
+      detail += `<div style="margin-top:8px;"><strong>+ 新增悬置伏笔：</strong>${{d.da.map(n => `<span class="badge err">${{esc(n)}}</span>`).join(" ")}}</div>`;
     }}
     if (d.dr && d.dr.length) {{
-      detail += `<div style="margin-top:8px;"><strong>- 消除断头因果：</strong>${{d.dr.map(n => `<span class="badge ok">${{esc(n)}}</span>`).join(" ")}}</div>`;
+      detail += `<div style="margin-top:8px;"><strong>- 消除悬置伏笔：</strong>${{d.dr.map(n => `<span class="badge ok">${{esc(n)}}</span>`).join(" ")}}</div>`;
     }}
     return `
       <div class="diff-box ${{cls}}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div><strong>试演定位：</strong>${{chChip(Number(ch))}} <span class="mono">${{esc(key)}}</span></div>
-          <span class="badge ${{d.c ? "err" : "ok"}}">${{d.c ? "影响后文契约" : "无新增客观冲突"}}</span>
+          <div><strong>干预定位：</strong>${{chChip(Number(ch))}} <span class="mono">${{esc(key)}}</span></div>
+          <span class="badge ${{d.c ? "err" : "ok"}}">${{d.c ? "影响后文契约" : "无新增状态抵牾"}}</span>
         </div>
-        <div style="margin:8px 0;">被跳过事件：<code>${{esc(src)}}</code></div>
-        <div style="font-size:14px;"><strong>Rust 审计结论：</strong>${{esc(d.s)}}</div>
+        <div style="margin:8px 0;">移除事件：<code>${{esc(src)}}</code></div>
+        <div style="font-size:14px;"><strong>推演结论：</strong>${{esc(d.s)}}</div>
         <div style="font-size:12px;color:var(--muted);margin-top:6px;">终局黛玉泪债余额：${{d.t}}</div>
         ${{detail}}
       </div>`;
@@ -938,24 +938,24 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
     const allEvents = [];
     DATA.chapters.forEach(c => c.scenes.forEach((sc, si) => sc.events.forEach(ev => {{
       const tr = DATA.trials[ev.key];
-      const mark = tr && tr.c ? "⚡ " : "";
+      const mark = tr && tr.c ? "[有变] " : "";
       allEvents.push(`<option value="${{esc(ev.key)}}" ${{currentOmit === ev.key ? "selected" : ""}}>${{mark}}第${{c.ch}}回 (${{ev.key}}) ${{esc(ev.src.slice(0, 42))}}</option>`);
     }})));
 
     document.getElementById("panel-trials").innerHTML = `
       <div class="hero">
-        <h2>反事实试演（Omit Lab）</h2>
-        <p>全书每一条 Rust 事件的删除试演结果均已由 Rust 状态机在构建期预先算出。点击预设或下拉任选一条指令（标 ⚡ 者会改变冲突、判词或因果终态），即时查看后文如何穿帮或消解矛盾。</p>
+        <h2>反事实干预推演</h2>
+        <p>对全书各条叙事事件逐一执行单步移除重放，比较干预前后状态抵牾、判词核验及因果收束之变化。</p>
       </div>
       <div class="card">
-        <h3>经典预设试演</h3>
+        <h3>代表性干预预设</h3>
         <div class="grid-2">${{presetHtml}}</div>
       </div>
       <div class="card">
-        <h3>自选任意指令试删（覆盖全书 ${{DATA.stats.events}} 条客观事件）</h3>
+        <h3>任意事件干预推演（覆盖全书 ${{DATA.stats.events}} 条客观事件）</h3>
         <div class="controls-row">
           <select id="omit-select" class="select" style="flex:1;max-width:720px;">${{allEvents.join("")}}</select>
-          <button class="icon-btn" id="jump-omit-ch">跳到该回阅读</button>
+          <button class="icon-btn" id="jump-omit-ch">定位至该回文本</button>
         </div>
         <div id="omit-result">${{renderDiffHtml(currentOmit)}}</div>
       </div>`;
@@ -1009,8 +1009,8 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
 
     document.getElementById("panel-people").innerHTML = `
       <div class="hero">
-        <h2>人物志（${{DATA.characters.length}} 位建档人物）</h2>
-        <p>由事件账本自动聚合每人终局身份、居所、立誓与践行对照、持有信物及全部出场回次。点击回次可直接跳入阅读。</p>
+        <h2>人物谱系（${{DATA.characters.length}} 位）</h2>
+        <p>汇总人物终态、居所变迁、立誓与践行对照、信物归属及出场回次索引。</p>
       </div>
       <div class="controls-row">
         <input class="input" id="people-q" placeholder="搜索人物名…" value="${{esc(peopleQuery)}}">
@@ -1032,7 +1032,7 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
     const html = DATA.tokens.map(t => `
       <div class="token-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong style="font-size:16px;color:var(--accent);">💎 ${{esc(t.name)}}</strong>
+          <strong style="font-size:16px;color:var(--accent);">${{esc(t.name)}}</strong>
           <span class="badge ${{t.state.includes("焚毁") || t.state.includes("失落") ? "err" : "ok"}}">终态：${{esc(t.state)}}</span>
         </div>
         <div class="hop-chain">
@@ -1042,15 +1042,15 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
 
     document.getElementById("panel-tokens").innerHTML = `
       <div class="hero">
-        <h2>信物图鉴（${{DATA.tokens.length}} 件核心信物）</h2>
-        <p>每件信物的首次登记、移交、遗失、寻回与焚毁均受 Rust 所有权状态机严格核查。点击节点回次即可直达原文。</p>
+        <h2>信物考据（${{DATA.tokens.length}} 件）</h2>
+        <p>按回次记录各件信物之登记、移交、遗失、寻回与焚毁轨迹。</p>
       </div>
       ${{html}}`;
   }}
 
   function renderThreads() {{
     const all = [
-      ...DATA.dangling.map(d => ({{ name: d.name, start: d.start, end: 120, pushes: d.pushes, closed: false, closing: "合卷未销账" }})),
+      ...DATA.dangling.map(d => ({{ name: d.name, start: d.start, end: 120, pushes: d.pushes, closed: false, closing: "合卷未收束" }})),
       ...DATA.closed.map(r => ({{ name: r.name, start: r.start, end: r.end, pushes: r.pushes, closed: true, closing: r.closing }})),
     ].sort((a, b) => a.start - b.start);
 
@@ -1066,7 +1066,7 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
         <div class="timeline-row">
           <div>
             <div style="font-weight:600;">${{esc(t.name)}}</div>
-            <div style="font-size:11.5px;color:var(--muted);">${{chChip(t.start)}} → ${{t.closed ? chChip(t.end) : "<span class='badge err'>未了</span>"}} · 推进${{t.pushes}}次</div>
+            <div style="font-size:11.5px;color:var(--muted);">${{chChip(t.start)}} → ${{t.closed ? chChip(t.end) : "<span class='badge err'>悬置</span>"}} · 推进${{t.pushes}}次</div>
           </div>
           <div>
             <div class="timeline-track" title="${{esc(t.closing)}}">
@@ -1079,14 +1079,14 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
 
     document.getElementById("panel-threads").innerHTML = `
       <div class="hero">
-        <h2>因果红线图谱（${{DATA.stats.closed}} 闭环 / ${{DATA.stats.dangling}} 断头）</h2>
-        <p>实线绿条为前后呼应并成功销账的因果弧；红虚线为前 80 回埋设却至第 120 回未销账的断头悬案。竖红线标示第 80 / 81 回分界。</p>
+        <h2>因果脉络（${{DATA.stats.closed}} 收束 / ${{DATA.stats.dangling}} 悬置）</h2>
+        <p>绿实条示前后收束之因果脉络，绛虚条示至第 120 回犹未收束之悬置伏笔，纵线标示第 80 与 81 回之界。</p>
       </div>
       <div class="controls-row">
         <button class="tab ${{threadFilter === "all" ? "active" : ""}}" data-tf="all">全部 (${{all.length}})</button>
-        <button class="tab ${{threadFilter === "dangling" ? "active" : ""}}" data-tf="dangling">断头悬案 (${{DATA.dangling.length}})</button>
-        <button class="tab ${{threadFilter === "closed" ? "active" : ""}}" data-tf="closed">已闭环 (${{DATA.closed.length}})</button>
-        <input class="input" id="thread-q" placeholder="过滤因果名称…" value="${{esc(threadQuery)}}">
+        <button class="tab ${{threadFilter === "dangling" ? "active" : ""}}" data-tf="dangling">悬置伏笔 (${{DATA.dangling.length}})</button>
+        <button class="tab ${{threadFilter === "closed" ? "active" : ""}}" data-tf="closed">已收束 (${{DATA.closed.length}})</button>
+        <input class="input" id="thread-q" placeholder="筛选因果名称…" value="${{esc(threadQuery)}}">
       </div>
       <div class="card">
         <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);padding-left:252px;margin-bottom:4px;">
@@ -1109,8 +1109,8 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
 
     document.getElementById("panel-snapshots").innerHTML = `
       <div class="hero">
-        <h2>天书 · 逐回世界状态快照（第 1–120 回）</h2>
-        <p>拖动滑块检视每一回末的贾府世运、黛玉还泪余额、人物状态分布、信物实时归属与悬而未决的因果清单。</p>
+        <h2>逐回状态快照（第 1–120 回）</h2>
+        <p>呈现各回末之世运态、黛玉泪债余额、人物状态分布、信物归属与未收束因果。</p>
       </div>
       <div class="card">
         <div class="slider-wrap">
@@ -1171,15 +1171,15 @@ input[type=range] {{ flex:1; min-width:220px; accent-color:var(--accent); }}
 
     const cards = list.map(c => {{
       const divider = c.ch === 81 && readerFilter === "all"
-        ? `<div class="hero" style="border-left-color:var(--accent);background:var(--accent-soft);"><h2>状态机分界线：第 80 回末 / 第 81 回初</h2><p>以下进入程高本后四十回。程序继续按同一套 Rust 状态机重放，不加任何特殊开关。</p></div>`
+        ? `<div class="hero" style="border-left-color:var(--accent);background:var(--accent-soft);"><h2>版本分界：第 80 回末 / 第 81 回初</h2><p>以下为程高本后四十回文本，沿用同一状态转移规则继续重放。</p></div>`
         : "";
       const scenesHtml = c.scenes.map((sc, si) => {{
         const evHtml = showEvents ? `<div class="ev-list">` + sc.events.map(ev => {{
           const tr = DATA.trials[ev.key];
           const isOpen = inlineOpen.has(ev.key);
-          const impactTag = tr && tr.c ? "⚡ " : "";
-          const diff = isOpen && tr ? `<div class="inline-diff ${{tr.c ? "" : "neutral"}}">${{esc(tr.s)}} <button class="omit-mini" onclick="window.__jumpOmit('${{ev.key}}')">完整试演 →</button></div>` : "";
-          return `<div><div class="ev-item"><code class="mono">${{ev.i}}. ${{esc(ev.src)}}</code><button class="omit-mini" data-inline="${{ev.key}}">${{impactTag}}${{isOpen ? "收起" : "试删"}}</button></div>${{diff}}</div>`;
+          const impactTag = tr && tr.c ? "[有变] " : "";
+          const diff = isOpen && tr ? `<div class="inline-diff ${{tr.c ? "" : "neutral"}}">${{esc(tr.s)}} <button class="omit-mini" onclick="window.__jumpOmit('${{ev.key}}')">完整推演</button></div>` : "";
+          return `<div><div class="ev-item"><code class="mono">${{ev.i}}. ${{esc(ev.src)}}</code><button class="omit-mini" data-inline="${{ev.key}}">${{impactTag}}${{isOpen ? "收起" : "干预"}}</button></div>${{diff}}</div>`;
         }}).join("") + `</div>` : "";
         return `<div style="margin-top:10px;"><h4 style="margin:6px 0;color:var(--muted);">第${{si+1}}幕 · ${{esc(sc.title)}}</h4><p class="prose">${{esc(sc.prose)}}</p>${{evHtml}}</div>`;
       }}).join("");

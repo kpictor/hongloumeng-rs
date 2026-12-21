@@ -34,7 +34,6 @@ fn test_epub_binary_structure() {
     ] {
         assert!(text_lossy.contains(required), "EPUB missing {}", required);
     }
-    // Check mimetype is the very first entry, uncompressed (method == 0), extra len == 0
     let method = u16::from_le_bytes([bytes[8], bytes[9]]);
     let name_len = u16::from_le_bytes([bytes[26], bytes[27]]) as usize;
     let extra_len = u16::from_le_bytes([bytes[28], bytes[29]]);
@@ -56,31 +55,68 @@ fn test_html_atlas_contains_all_views_and_json() {
         "panel-threads",
         "panel-snapshots",
         "panel-reader",
-        "红楼演算",
-        "人物志",
-        "信物图鉴",
-        "因果红线",
-        "天书快照",
+        "红楼考辨",
+        "形式化审计",
+        "反事实推演",
+        "人物谱系",
+        "信物考据",
+        "因果脉络",
+        "逐回状态",
     ] {
         assert!(html.contains(view), "HTML missing {}", view);
     }
 }
 
 #[test]
+fn test_scholarly_register_no_colloquialisms_or_emojis() {
+    let readme = include_str!("../README.md");
+    let html = 生成离线阅读器(程高百二十回);
+    let forbidden = [
+        "穿帮",
+        "打架",
+        "八卦",
+        "第一性原理",
+        "销账",
+        "绝不在",
+        "绝不于",
+        "先验冲突",
+        "先验矛盾",
+        "人工嵌入",
+        "特殊开关",
+        "无需手工",
+        "纯客观",
+        "📊",
+        "🧪",
+        "👥",
+        "💎",
+        "🧵",
+        "🧭",
+        "📖",
+        "✅",
+        "❌",
+        "⚡",
+    ];
+    for term in forbidden {
+        assert!(!readme.contains(term), "README.md contains informal term/emoji: {}", term);
+        assert!(!html.contains(term), "HTML contains informal term/emoji: {}", term);
+    }
+}
+
+#[test]
 fn test_cli_subcommands() {
-    assert!(run_bin(&["cheng-gao"]).contains("运行期自动捕获的客观冲突（共 3 处）"));
+    assert!(run_bin(&["cheng-gao"]).contains("运行期自动检出之状态抵牾（共 3 处）"));
     assert!(run_bin(&["strict"]).contains("STRICT FAIL"));
     assert!(run_bin(&["verify"]).contains("120 回"));
     assert!(run_bin(&["read", "1..3"]).contains("第3回"));
     assert!(run_bin(&["27"]).contains("葬花吟"));
     assert!(run_bin(&["trace", "97"]).contains("焚毁(信物::黛玉诗稿, 人物::黛玉)"));
-    assert!(run_bin(&["find", "金麒麟"]).contains("命中"));
-    assert!(run_bin(&["find", "芭蕉"]).contains("未找到") || run_bin(&["find", "芭蕉"]).contains("命中"));
+    assert!(run_bin(&["find", "金麒麟"]).contains("共检索到"));
+    assert!(run_bin(&["find", "芭蕉"]).contains("未检索到") || run_bin(&["find", "芭蕉"]).contains("共检索到"));
     assert!(run_bin(&["person", "黛玉"]).contains("人物档案：黛玉"));
     assert!(run_bin(&["state", "80"]).contains("第 80 回末世界状态快照"));
     assert!(run_bin(&["omit", "34.1.2"]).contains("信物所有权冲突"));
     assert!(run_bin(&["panci"]).contains("违谶"));
-    assert!(run_bin(&["threads", "麒麟"]).contains("断头"));
+    assert!(run_bin(&["threads", "麒麟"]).contains("悬置"));
     assert!(run_bin(&["transfers", "旧帕"]).contains("旧帕二方"));
     assert!(run_bin(&["toc"]).lines().count() == 120);
 }

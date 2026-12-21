@@ -241,10 +241,10 @@ pub fn 试演单步(
         parts.push(format!("判词核验变动 {} 项（{}）", 判词变化.len(), descs.join("、")));
     }
     if !新增断头因果.is_empty() {
-        parts.push(format!("新增断头因果：{}", 新增断头因果.join("、")));
+        parts.push(format!("新增悬置伏笔：{}", 新增断头因果.join("、")));
     }
     if !消除断头因果.is_empty() {
-        parts.push(format!("消除断头因果：{}", 消除断头因果.join("、")));
+        parts.push(format!("消除悬置伏笔：{}", 消除断头因果.join("、")));
     }
     if trial.终态.泪债余额 != baseline.终态.泪债余额 {
         parts.push(format!(
@@ -255,7 +255,7 @@ pub fn 试演单步(
 
     let 结论摘要 = if parts.is_empty() {
         format!(
-            "无新增客观冲突（原有 {} 处冲突与 {} 处判词违背不变）",
+            "未引发新增运行期冲突（基准 {} 处状态抵牾与 {} 项判词偏离维持不变）",
             baseline.运行期冲突.len(),
             baseline.判词核验.iter().filter(|p| !p.通过).count()
         )

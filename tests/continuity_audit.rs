@@ -69,7 +69,7 @@ fn test_offline_html_generation() {
     let html = 生成离线阅读器(程高百二十回);
     assert!(html.contains("<!DOCTYPE html>"));
     assert!(html.contains("第120回"));
-    assert!(html.contains("反事实试演"));
+    assert!(html.contains("反事实推演"));
 }
 
 #[test]
